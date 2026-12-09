@@ -15,6 +15,9 @@ Optional:
     - single_sign_on (block):
         - type (optional)
         - user_assignment (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -31,6 +34,10 @@ EOT
       type            = optional(string)
       user_assignment = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

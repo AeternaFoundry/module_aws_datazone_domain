@@ -18,5 +18,13 @@ resource "aws_datazone_domain" "datazone_domains" {
       user_assignment = single_sign_on.value.user_assignment
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
